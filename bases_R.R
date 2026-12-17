@@ -114,7 +114,7 @@ pile_ou_face <- function(nombre_de_lances) {
   return(c(nombre_de_piles, nombre_de_faces))
 }
 
-lances <- 1000000
+lances <- 100000
 resultat <- pile_ou_face(lances)
 piles <- resultat[1]
 faces <- resultat[2]
