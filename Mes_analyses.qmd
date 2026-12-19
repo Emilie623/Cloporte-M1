@@ -214,4 +214,29 @@ if (test$p.value > 0.05) {
 
 
 
+# Question 3, 40 simulation Broly et al
+
+```{r}
+n_sim <- 40
+aa1 <- numeric(n_sim) 
+aa2 <- numeric(n_sim)
+
+for (i in 1:n_sim) {
+  res <- dynamique()
+  aa1[i] <- res$a1[length(res$a1)]
+  aa2[i] <- res$a2[length(res$a2)]
+}
+
+max_val <- max(c(table(aa1), table(aa2)))
+
+#png("figure_R_02_histogramme_400.png", width=800, height=500, res=120)
+par(mar=c(5,4,4,8), xpd=TRUE)
+hist(aa1, breaks=seq(-0.5, 20.5, 1),
+     col=rgb(0, 0, 1, 0.5),
+     xlab="Nombre d'individus", ylab="Fréquence",
+     main="", ylim=c(0, max_val))
+```
+
+
+
 
